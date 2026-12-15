@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我们的家 · lmdwxd.com</title>
+    <meta name="description" content="三餐四季，温柔有趣——记录我们家每一个平凡而闪亮的瞬间。">
+    
+    <!-- 引入 Tailwind CSS（开箱即用，无需本地构建） -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 配置专属温馨配色与字体回退，确保国内访问流畅秒开 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'warm-bg': '#FDFBF7',       /* 暖米白底色 */
+                        'warm-card': '#F7F2E9',     /* 柔和羊皮纸卡片 */
+                        'warm-accent': '#C87D55',   /* 暖陶土/焦糖橙点缀 */
+                        'warm-accent-hover': '#B36A44',
+                        'warm-sage': '#7A8B74',     /* 鼠尾草绿辅助 */
+                        'warm-text': '#3A3532',     /* 暖深棕主文字 */
+                        'warm-muted': '#7A726D',    /* 柔和灰棕副文 */
+                        'warm-border': '#EAE0D2',   /* 细腻暖色分割线 */
+                    },
+                    fontFamily: {
+                        /* 优先使用优雅的中文衬线体，提供完善的各系统本地字体回退 */
+                        serif: ['"Songti SC"', '"STSong"', '"Noto Serif SC"', '"Source Han Serif SC"', '"SimSun"', 'Georgia', 'serif'],
+                        /* 清晰的无衬线正文体 */
+                        sans: ['"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', '"Noto Sans SC"', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(58, 53, 50, 0.06)',
+                        'soft-hover': '0 20px 40px -12px rgba(200, 125, 85, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 基础平滑与细节美化 */
+        body {
+            background-color: #FDFBF7;
+            color: #3A3532;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 滚动淡入动画 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 便签纸微倾与胶带装饰效果 */
+        .note-card {
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .note-card:hover {
+            transform: translateY(-4px);
+        }
+        .note-tape {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 64px;
+            height: 20px;
+            background-color: rgba(200, 125, 85, 0.22);
+            border-radius: 3px;
+            backdrop-filter: blur(2px);
+        }
+
+        /* 隐藏横向滚动条但保留滚动能力 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-sans selection:bg-warm-accent/20 selection:text-warm-text">
+
+    <!-- ==================== 1. 顶部导航栏 ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-warm-bg/85 backdrop-blur-md border-b border-warm-border/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- 左侧品牌标识 -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <span class="w-9 h-9 rounded-xl bg-warm-accent/15 text-warm-accent flex items-center justify-center group-hover:bg-warm-accent group-hover:text-white transition-colors duration-300">
+                        <!-- 温馨小屋 SVG 图标 -->
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V19a2 2 0 002 2h10a2 2 0 002-2V9.5M9.5 21v-6a2.5 2.5 0 015 0v6" />
+                        </svg>
+                    </span>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-lg sm:text-xl font-semibold tracking-wide text-warm-text">我们的家</span>
+                        <span class="text-[11px] tracking-widest text-warm-muted uppercase -mt-0.5">lmdwxd.com</span>
+                    </div>
+                </a>
+
+                <!-- 电脑端导航链接 -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-sm font-medium text-warm-muted hover:text-warm-accent transition-colors">首页</a>
+                    <a href="#vibe" class="text-sm font-medium text-warm-muted hover:text-warm-accent transition-colors">家的名片</a>
+                    <a href="#gallery" class="text-sm font-medium text-warm-muted hover:text-warm-accent transition-colors">光影相册</a>
+                    <a href="#timeline" class="text-sm font-medium text-warm-muted hover:text-warm-accent transition-colors">家庭时光</a>
+                    <a href="#notes" class="text-sm font-medium text-warm-muted hover:text-warm-accent transition-colors">生活小记</a>
+                </nav>
+
+                <!-- 移动端折叠菜单按钮 -->
+                <button id="mobile-menu-btn" type="button" aria-label="打开导航菜单" class="md:hidden p-2.5 rounded-xl text-warm-text hover:bg-warm-card transition-colors">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- 移动端展开菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-warm-bg/95 backdrop-blur-lg border-b border-warm-border px-4 pt-2 pb-5 space-y-1 shadow-soft">
+            <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-warm-text hover:bg-warm-card hover:text-warm-accent transition-colors">首页</a>
+            <a href="#vibe" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-warm-text hover:bg-warm-card hover:text-warm-accent transition-colors">家的名片</a>
+            <a href="#gallery" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-warm-text hover:bg-warm-card hover:text-warm-accent transition-colors">光影相册</a>
+            <a href="#timeline" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-warm-text hover:bg-warm-card hover:text-warm-accent transition-colors">家庭时光</a>
+            <a href="#notes" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-warm-text hover:bg-warm-card hover:text-warm-accent transition-colors">生活小记</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 2. 温馨首屏 (Hero Section) ==================== -->
+        <section id="home" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden">
+            <!-- 柔和暖色调背景光晕 -->
+            <div class="absolute inset-0 -z-10 bg-gradient-to-b from-[#F9EFE3]/80 via-warm-bg to-warm-bg"></div>
+            <div class="absolute top-20 left-1/2 -translate-x-1/2 -z-10 w-[520px] h-[520px] rounded-full bg-warm-accent/10 blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 right-10 -z-10 w-72 h-72 rounded-full bg-warm-sage/10 blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+                <!-- 顶部小标签 -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-warm-card border border-warm-border text-warm-accent text-xs sm:text-sm font-medium mb-8 shadow-sm reveal">
+                    <span class="w-2 h-2 rounded-full bg-warm-accent animate-pulse"></span>
+                    <span>欢迎来到我们的家庭小站</span>
+                </div>
+
+                <!-- 家庭主寄语 -->
+                <h1 class="font-serif text-3xl sm:text-5xl lg:text-[52px] font-semibold text-warm-text leading-snug sm:leading-tight tracking-wide mb-6 reveal">
+                    三餐四季，温柔有趣
+                </h1>
+                <p class="text-base sm:text-lg text-warm-muted max-w-2xl mx-auto leading-relaxed mb-10 reveal">
+                    记录我们家每一个平凡而闪亮的瞬间。无论走得多远，这里永远有热腾腾的饭菜、柔和的灯光，和彼此最安心的陪伴。
+                </p>
+
+                <!-- 家的陪伴计时器卡片 -->
+                <div class="max-w-xl mx-auto bg-white/80 backdrop-blur-sm border border-warm-border rounded-3xl p-6 sm:p-8 shadow-soft mb-10 reveal">
+                    <p class="text-xs sm:text-sm text-warm-muted tracking-widest uppercase mb-3 flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4 text-warm-accent" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
+                        </svg>
+                        <span>我们携手走过的温暖时光</span>
+                    </p>
+                    <div class="flex items-baseline justify-center gap-2 sm:gap-3 my-2">
+                        <span id="timer-days" class="font-serif text-4xl sm:text-6xl font-bold text-warm-accent tabular-nums">0</span>
+                        <span class="text-base sm:text-lg text-warm-text font-medium">天</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-warm-muted mt-3 pt-3 border-t border-warm-border/60 tabular-nums">
+                        <span><strong id="timer-hours" class="text-warm-text font-semibold">00</strong> 小时</span>
+                        <span><strong id="timer-minutes" class="text-warm-text font-semibold">00</strong> 分钟</span>
+                        <span><strong id="timer-seconds" class="text-warm-text font-semibold">00</strong> 秒</span>
+                    </div>
+                    <p id="timer-start-label" class="text-[11px] text-warm-muted/80 mt-3">始于 2020 年 5 月 20 日</p>
+                </div>
+
+                <!-- 快捷操作按钮 -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal">
+                    <a href="#gallery" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-warm-accent hover:bg-warm-accent-hover text-white font-medium shadow-soft hover:shadow-soft-hover transition-all duration-300 flex items-center justify-center gap-2">
+                        <span>浏览光影相册</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </a>
+                    <a href="#timeline" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-warm-card hover:bg-[#EFE6D8] text-warm-text border border-warm-border font-medium transition-all duration-300 flex items-center justify-center gap-2">
+                        <span>翻阅家庭时光</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. 家的名片 / 家庭氛围关键词 ==================== -->
+        <!-- 提示：您可以随时将这 4 张卡片改为具体家庭成员的介绍（如爸爸、妈妈、宝贝、宠物） -->
+        <section id="vibe" class="py-16 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 reveal">
+                    <span class="text-xs font-medium tracking-widest uppercase text-warm-sage">Our Little World</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-warm-text mt-2 mb-3">家的模样</h2>
+                    <p class="text-sm sm:text-base text-warm-muted">把平凡的日子过成诗，是我们共同的小小心愿</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- 卡片 1 -->
+                    <div class="bg-warm-card/80 border border-warm-border/80 rounded-3xl p-7 hover:shadow-soft-hover transition-all duration-300 reveal">
+                        <div class="w-12 h-12 rounded-2xl bg-warm-accent/15 text-warm-accent flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg font-semibold text-warm-text mb-2">四季茶香</h3>
+                        <p class="text-sm text-warm-muted leading-relaxed">
+                            春饮清茶，冬煮热红酒。午后阳台的微风与一杯温热，是卸下疲惫最好的方式。
+                        </p>
+                    </div>
+
+                    <!-- 卡片 2 -->
+                    <div class="bg-warm-card/80 border border-warm-border/80 rounded-3xl p-7 hover:shadow-soft-hover transition-all duration-300 reveal">
+                        <div class="w-12 h-12 rounded-2xl bg-warm-sage/15 text-warm-sage flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg font-semibold text-warm-text mb-2">烟火三餐</h3>
+                        <p class="text-sm text-warm-muted leading-relaxed">
+                            厨房里咕嘟咕嘟的炖汤声，围坐一桌的欢声笑语，藏着人间最治愈的烟火气。
+                        </p>
+                    </div>
+
+                    <!-- 卡片 3 -->
+                    <div class="bg-warm-card/80 border border-warm-border/80 rounded-3xl p-7 hover:shadow-soft-hover transition-all duration-300 reveal">
+                        <div class="w-12 h-12 rounded-2xl bg-warm-accent/15 text-warm-accent flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg font-semibold text-warm-text mb-2">花草时光</h3>
+                        <p class="text-sm text-warm-muted leading-relaxed">
+                            窗台上的绿植悄悄抽出新芽，周末买一束应季鲜花，把自然和生机请进家里。
+                        </p>
+                    </div>
+
+                    <!-- 卡片 4 -->
+                    <div class="bg-warm-card/80 border border-warm-border/80 rounded-3xl p-7 hover:shadow-soft-hover transition-all duration-300 reveal">
+                        <div class="w-12 h-12 rounded-2xl bg-warm-sage/15 text-warm-sage flex items-center justify-center mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-lg font-semibold text-warm-text mb-2">旅途足迹</h3>
+                        <p class="text-sm text-warm-muted leading-relaxed">
+                            一起看过山川湖海，也一起逛过陌生的菜市场。因为有彼此，哪里都是好风景。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. 光影相册 (Photo Gallery) ==================== -->
+        <section id="gallery" class="py-16 sm:py-24 bg-warm-card/45 border-y border-warm-border/60">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6 reveal">
+                    <div>
+                        <span class="text-xs font-medium tracking-widest uppercase text-warm-accent">Photo Gallery</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-warm-text mt-2">光影相册</h2>
+                        <p class="text-sm sm:text-base text-warm-muted mt-2">定格温柔瞬间，点击照片可查看大图与故事</p>
+                    </div>
+
+                    <!-- 分类筛选标签 -->
+                    <div id="gallery-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium transition-all bg-warm-accent text-white shadow-sm whitespace-nowrap">全部</button>
+                        <button data-filter="日常烟火" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white text-warm-muted hover:text-warm-text border border-warm-border whitespace-nowrap">日常烟火</button>
+                        <button data-filter="旅途风景" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white text-warm-muted hover:text-warm-text border border-warm-border whitespace-nowrap">旅途风景</button>
+                        <button data-filter="四季风物" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all bg-white text-warm-muted hover:text-warm-text border border-warm-border whitespace-nowrap">四季风物</button>
+                    </div>
+                </div>
+
+                <!-- 相册网格容器（由下方 JS 自动渲染） -->
+                <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 照片卡片将动态插入此处 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. 家庭时光轴 (Family Timeline) ==================== -->
+        <section id="timeline" class="py-16 sm:py-24">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                    <span class="text-xs font-medium tracking-widest uppercase text-warm-sage">Family Timeline</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-warm-text mt-2 mb-3">家庭时光轴</h2>
+                    <p class="text-sm sm:text-base text-warm-muted">慢慢走，把重要的日子一颗颗串成闪亮的项链</p>
+                </div>
+
+                <!-- 纵向时间线容器 -->
+                <div class="relative pl-6 sm:pl-10 border-l-2 border-warm-border space-y-10" id="timeline-container">
+                    <!-- 时光轴条目由下方 JS 数据渲染，方便统一维护 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. 暖心便签 / 生活小记 (Family Notes) ==================== -->
+        <section id="notes" class="py-16 sm:py-24 bg-warm-card/45 border-t border-warm-border/60">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 reveal">
+                    <div>
+                        <span class="text-xs font-medium tracking-widest uppercase text-warm-accent">Family Notes</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-warm-text mt-2">生活小记</h2>
+                        <p class="text-sm sm:text-base text-warm-muted mt-2">像贴在冰箱门上的小纸条，写下日常趣事与给家人的悄悄话</p>
+                    </div>
+                    <button id="toggle-note-form-btn" type="button" class="self-start md:self-auto px-5 py-2.5 rounded-xl bg-white hover:bg-warm-card text-warm-accent border border-warm-accent/30 text-sm font-medium shadow-sm transition-all flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                        </svg>
+                        <span>写一张暖心便签</span>
+                    </button>
+                </div>
+
+                <!-- 临时添加便签表单（默认折叠） -->
+                <div id="note-form-wrapper" class="hidden mb-10 bg-white border border-warm-border rounded-3xl p-6 sm:p-8 shadow-soft">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="font-serif text-lg font-semibold text-warm-text">贴一张新便签（本地预览）</h3>
+                            <p class="text-xs text-warm-muted mt-1">
+                                温馨提示：当前网站为托管在 GitHub Pages 的纯静态网页，新添加的便签会保存在您当前的浏览器中；如需永久展示给所有家人，请在 <code class="px-1.5 py-0.5 rounded bg-warm-card text-warm-accent">index.html</code> 的配置区中添加。
+                            </p>
+                        </div>
+                        <button id="close-note-form-btn" type="button" class="p-1.5 text-warm-muted hover:text-warm-text rounded-lg">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                    <form id="add-note-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="note-author" class="block text-xs font-medium text-warm-muted mb-1.5">署名（如：妈妈、爸爸、小宝）</label>
+                                <input id="note-author" type="text" required maxlength="20" placeholder="是谁写的呀？" class="w-full px-4 py-2.5 rounded-xl bg-warm-bg border border-warm-border focus:outline-none focus:border-warm-accent text-sm text-warm-text">
+                            </div>
+                            <div>
+                                <label for="note-tag" class="block text-xs font-medium text-warm-muted mb-1.5">心情标签</label>
+                                <select id="note-tag" class="w-full px-4 py-2.5 rounded-xl bg-warm-bg border border-warm-border focus:outline-none focus:border-warm-accent text-sm text-warm-text">
+                                    <option value="日常碎碎念">日常碎碎念</option>
+                                    <option value="暖心祝福">暖心祝福</option>
+                                    <option value="家庭趣事">家庭趣事</option>
+                                    <option value="心愿清单">心愿清单</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="note-content" class="block text-xs font-medium text-warm-muted mb-1.5">便签内容</label>
+                            <textarea id="note-content" rows="3" required maxlength="200" placeholder="写下今天想分享的小事或祝福..." class="w-full px-4 py-3 rounded-xl bg-warm-bg border border-warm-border focus:outline-none focus:border-warm-accent text-sm text-warm-text resize-none"></textarea>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-warm-accent hover:bg-warm-accent-hover text-white text-sm font-medium transition-colors shadow-sm">
+                                贴上便签墙
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 便签卡片墙 -->
+                <div id="notes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                    <!-- 便签卡片将由 JS 动态渲染 -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 7. 页脚 (Footer) ==================== -->
+    <footer class="bg-warm-bg border-t border-warm-border py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-left">
+                <p class="font-serif text-base font-semibold text-warm-text">我们的家 · lmdwxd.com</p>
+                <p class="text-xs text-warm-muted mt-1.5">© 2026 lmdwxd.com · 家的温暖角落 · 愿岁岁常欢愉</p>
+            </div>
+
+            <button id="back-to-top" type="button" class="px-5 py-2.5 rounded-xl bg-warm-card hover:bg-[#EFE6D8] border border-warm-border text-warm-text text-xs font-medium transition-all flex items-center gap-2 shadow-sm">
+                <span>返回顶部</span>
+                <svg class="w-4 h-4 text-warm-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                </svg>
+            </button>
+        </div>
+    </footer>
+
+    <!-- ==================== 光影相册灯箱弹窗 (Lightbox) ==================== -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2A2522]/90 backdrop-blur-md p-4 sm:p-8" role="dialog" aria-modal="true">
+        <!-- 关闭按钮 -->
+        <button id="lightbox-close" type="button" aria-label="关闭预览" class="absolute top-4 right-4 sm:top-6 sm:right-6 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+
+        <!-- 上一张 -->
+        <button id="lightbox-prev" type="button" aria-label="上一张" class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+        </button>
+
+        <!-- 下一张 -->
+        <button id="lightbox-next" type="button" aria-label="下一张" class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+        </button>
+
+        <!-- 大图与暖心图注 -->
+        <div class="max-w-4xl w-full flex flex-col items-center">
+            <div class="relative w-full max-h-[72vh] flex items-center justify-center overflow-hidden rounded-2xl bg-warm-text/40 shadow-2xl">
+                <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[72vh] object-contain rounded-2xl">
+            </div>
+            <div class="mt-5 text-center max-w-2xl px-4">
+                <div class="flex items-center justify-center gap-3 text-xs text-white/70 mb-1.5">
+                    <span id="lightbox-category" class="px-2.5 py-0.5 rounded-full bg-warm-accent/80 text-white"></span>
+                    <span id="lightbox-date"></span>
+                </div>
+                <h3 id="lightbox-title" class="font-serif text-lg sm:text-xl text-white font-medium"></h3>
+                <p id="lightbox-caption" class="text-sm text-white/80 mt-1 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 轻提示弹窗 (Toast) ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-warm-text text-warm-bg text-sm shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        提示信息
+    </div>
+
+    <!-- ==================== 页面数据配置与交互脚本 ==================== -->
+    <script>
+        /**
+         * =====================================================================
+         * 【家庭网站自定义配置区】
+         * 您只需修改下方的数据，即可轻松更新纪念日、照片、时光轴和便签内容！
+         * =====================================================================
+         */
+
+        // 1. 家的陪伴计时器起始日期（格式：YYYY-MM-DDTHH:mm:ss）
+        const FAMILY_START_DATE = "2020-05-20T00:00:00";
+        const FAMILY_START_LABEL = "始于 2020 年 5 月 20 日";
+
+        // 2. 光影相册照片列表（可将 url 替换为您上传到 GitHub 仓库的本地图片，如 "./images/photo1.jpg"）
+        const GALLERY_PHOTOS = [
+            {
+                id: 1,
+                title: "周末午后的手冲咖啡",
+                category: "日常烟火",
+                date: "2025年10月",
+                caption: "阳光斜斜照进客厅，现磨咖啡豆的香气弥漫了整个下午，偷得浮生半日闲。",
+                url: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 2,
+                title: "热气腾腾的家庭晚餐",
+                category: "日常烟火",
+                date: "2025年12月",
+                caption: "窗外寒风凛冽，屋里是一锅刚出炉的暖汤和几道家常菜，这就是最踏实的幸福。",
+                url: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 3,
+                title: "海边落日与微风",
+                category: "旅途风景",
+                date: "2025年08月",
+                caption: "一起踩着细软的沙滩看橘子海日落，海浪声里全是笑声。",
+                url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 4,
+                title: "山间清晨的薄雾",
+                category: "旅途风景",
+                date: "2025年05月",
+                caption: "逃离城市喧嚣，在山林民宿醒来的清晨，深吸一口带着草木清香的空气。",
+                url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 5,
+                title: "秋日银杏与落叶",
+                category: "四季风物",
+                date: "2025年11月",
+                caption: "小区门口的银杏叶全黄了，散步时捡了一片最好看的夹进书页里。",
+                url: "https://images.unsplash.com/photo-1507783548227-544c3b8fc065?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 6,
+                title: "阳台上的春意盎然",
+                category: "四季风物",
+                date: "2026年03月",
+                caption: "亲手照料的绿植和鲜花迎来了春天，每天早上浇水都觉得心情明朗。",
+                url: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80"
+            }
+        ];
+
+        // 3. 家庭时光轴（可直接复制一条对象，按时间顺序增删）
+        const FAMILY_TIMELINE = [
+            {
+                date: "2026 年 · 春",
+                title: "我们的家庭小站上线啦",
+                story: "注册了专属域名 lmdwxd.com，搭起这座小小的线上家园，用来安放以后每一年的照片、故事和碎碎念。"
+            },
+            {
+                date: "2025 年 · 秋",
+                title: "一次说走就走的全家自驾游",
+                story: "开着车沿着盘山公路看漫山红叶，后备箱装满了零食、保温杯和欢声笑语，是最难忘的秋日记忆。"
+            },
+            {
+                date: "2023 年 · 冬",
+                title: "搬进充满阳光的新家",
+                story: "从挑选窗帘颜色到亲手组装餐桌，看着空荡荡的房间一点点变成温暖舒适的模样，内心满是成就感。"
+            },
+            {
+                date: "2020 年 · 夏",
+                title: "故事温柔的起点",
+                story: "从这一天起，我们正式开启了相伴前行的旅程。往后余生，三餐四季，多多指教。"
+            }
+        ];
+
+        // 4. 暖心便签默认数据
+        const DEFAULT_NOTES = [
+            {
+                author: "给未来的我们",
+                tag: "暖心祝福",
+                date: "2026-03-15",
+                content: "希望不管过了多少年，我们依然能为路边的一朵小花停下脚步，依然会在睡前聊聊今天发生的趣事。"
+            },
+            {
+                author: "厨房大厨",
+                tag: "日常碎碎念",
+                date: "2026-02-28",
+                content: "今天新学了糖醋排骨，光盘行动大获成功！下次周末挑战大家点名想吃的椰子鸡火锅。"
+            },
+            {
+                author: "旅行规划师",
+                tag: "心愿清单",
+                date: "2026-01-10",
+                content: "今年的小目标：带全家人去看一次真正的雪景，再一起去海边吃一顿刚上岸的海鲜大餐！"
+            }
+        ];
+
+        /**
+         * =====================================================================
+         * 【核心功能逻辑区】（一般无需修改）
+         * =====================================================================
+         */
+
+        // 1. 实时陪伴计时器
+        function initTimer() {
+            const startDate = new Date(FAMILY_START_DATE).getTime();
+            const labelEl = document.getElementById('timer-start-label');
+            if (labelEl) labelEl.textContent = FAMILY_START_LABEL;
+
+            function update() {
+                const now = Date.now();
+                const diff = Math.max(0, now - startDate);
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / (1000 * 60)) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('timer-days').textContent = days.toLocaleString();
+                document.getElementById('timer-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('timer-minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('timer-seconds').textContent = String(seconds).padStart(2, '0');
+            }
+
+            update();
+            setInterval(update, 1000);
+        }
+
+        // 2. 光影相册渲染与灯箱控制
+        let currentFilteredPhotos = [...GALLERY_PHOTOS];
+        let currentLightboxIndex = 0;
+
+        // 图片加载失败时的暖色渐变优雅兜底
+        function handleImageError(imgEl, title) {
+            imgEl.onerror = null;
+            imgEl.src = `https://placehold.co/800x600/F0E6D8/C87D55?text=${encodeURIComponent(title)}`;
+        }
+
+        function renderGallery(filter = 'all') {
+            const grid = document.getElementById('gallery-grid');
+            currentFilteredPhotos = filter === 'all'
+                ? [...GALLERY_PHOTOS]
+                : GALLERY_PHOTOS.filter(p => p.category === filter);
+
+            grid.innerHTML = currentFilteredPhotos.map((photo, index) => `
+                <article
+                    class="group bg-white rounded-3xl overflow-hidden border border-warm-border/80 shadow-soft hover:shadow-soft-hover transition-all duration-300 cursor-pointer flex flex-col"
+                    onclick="openLightbox(${index})"
+                >
+                    <div class="relative aspect-[4/3] overflow-hidden bg-warm-card">
+                        <img
+                            src="${photo.url}"
+                            alt="${photo.title}"
+                            loading="lazy"
+                            onerror="handleImageError(this, '${photo.title}')"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                        >
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-warm-bg/90 backdrop-blur-sm text-warm-text text-xs font-medium shadow-sm">
+                            ${photo.category}
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <h3 class="font-serif text-base font-semibold text-warm-text group-hover:text-warm-accent transition-colors">${photo.title}</h3>
+                                <span class="text-xs text-warm-muted shrink-0">${photo.date}</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-warm-muted line-clamp-2 leading-relaxed">${photo.caption}</p>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function initGalleryFilters() {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    buttons.forEach(b => {
+                        b.classList.remove('bg-warm-accent', 'text-white', 'shadow-sm');
+                        b.classList.add('bg-white', 'text-warm-muted', 'border', 'border-warm-border');
+                    });
+                    btn.classList.remove('bg-white', 'text-warm-muted', 'border', 'border-warm-border');
+                    btn.classList.add('bg-warm-accent', 'text-white', 'shadow-sm');
+
+                    renderGallery(btn.dataset.filter);
+                });
+            });
+        }
+
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            updateLightboxContent();
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function updateLightboxContent() {
+            const photo = currentFilteredPhotos[currentLightboxIndex];
+            if (!photo) return;
+            const img = document.getElementById('lightbox-img');
+            img.src = photo.url;
+            img.alt = photo.title;
+            img.onerror = () => handleImageError(img, photo.title);
+
+            document.getElementById('lightbox-category').textContent = photo.category;
+            document.getElementById('lightbox-date').textContent = photo.date;
+            document.getElementById('lightbox-title').textContent = photo.title;
+            document.getElementById('lightbox-caption').textContent = photo.caption;
+        }
+
+        function showPrevPhoto() {
+            currentLightboxIndex = (currentLightboxIndex - 1 + currentFilteredPhotos.length) % currentFilteredPhotos.length;
+            updateLightboxContent();
+        }
+
+        function showNextPhoto() {
+            currentLightboxIndex = (currentLightboxIndex + 1) % currentFilteredPhotos.length;
+            updateLightboxContent();
+        }
+
+        function initLightboxEvents() {
+            document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+            document.getElementById('lightbox-prev').addEventListener('click', showPrevPhoto);
+            document.getElementById('lightbox-next').addEventListener('click', showNextPhoto);
+
+            // 点击背景关闭灯箱
+            document.getElementById('lightbox').addEventListener('click', (e) => {
+                if (e.target.id === 'lightbox') closeLightbox();
+            });
+
+            // 键盘 ESC / 左右方向键控制
+            document.addEventListener('keydown', (e) => {
+                const lightbox = document.getElementById('lightbox');
+                if (lightbox.classList.contains('hidden')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') showPrevPhoto();
+                if (e.key === 'ArrowRight') showNextPhoto();
+            });
+        }
+
+        // 3. 家庭时光轴渲染
+        function renderTimeline() {
+            const container = document.getElementById('timeline-container');
+            container.innerHTML = FAMILY_TIMELINE.map(item => `
+                <div class="relative reveal">
+                    <!-- 时间线圆点 -->
+                    <span class="absolute -left-[31px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 rounded-full bg-warm-accent ring-4 ring-warm-bg"></span>
+                    <div class="bg-white border border-warm-border/80 rounded-3xl p-6 sm:p-7 shadow-soft hover:shadow-soft-hover transition-all duration-300">
+                        <span class="inline-block px-3 py-1 rounded-full bg-warm-card text-warm-accent text-xs font-medium mb-3">
+                            ${item.date}
+                        </span>
+                        <h3 class="font-serif text-lg sm:text-xl font-semibold text-warm-text mb-2">${item.title}</h3>
+                        <p class="text-sm sm:text-base text-warm-muted leading-relaxed">${item.story}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 4. 暖心便签墙渲染与本地交互
+        const STORAGE_KEY = 'lmdwxd_family_local_notes';
+
+        function getAllNotes() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+                return [...saved, ...DEFAULT_NOTES];
+            } catch {
+                return [...DEFAULT_NOTES];
+            }
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>"']/g, match => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[match]));
+        }
+
+        function renderNotes() {
+            const grid = document.getElementById('notes-grid');
+            const notes = getAllNotes();
+
+            grid.innerHTML = notes.map(note => `
+                <div class="note-card bg-white border border-warm-border/90 rounded-3xl p-6 sm:p-7 shadow-soft flex flex-col justify-between">
+                    <div class="note-tape"></div>
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4 pt-1">
+                            <span class="px-2.5 py-1 rounded-lg bg-warm-card text-warm-sage text-xs font-medium">
+                                # ${escapeHTML(note.tag)}
+                            </span>
+                            <span class="text-xs text-warm-muted/80">${escapeHTML(note.date)}</span>
+                        </div>
+                        <p class="text-sm sm:text-base text-warm-text leading-relaxed mb-6">
+                            “${escapeHTML(note.content)}”
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-warm-border/60 flex items-center justify-end">
+                        <span class="font-serif text-sm text-warm-accent font-medium">—— ${escapeHTML(note.author)}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+
+        function initNotesFeature() {
+            const toggleBtn = document.getElementById('toggle-note-form-btn');
+            const closeBtn = document.getElementById('close-note-form-btn');
+            const wrapper = document.getElementById('note-form-wrapper');
+            const form = document.getElementById('add-note-form');
+
+            toggleBtn.addEventListener('click', () => wrapper.classList.toggle('hidden'));
+            closeBtn.addEventListener('click', () => wrapper.classList.add('hidden'));
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const author = document.getElementById('note-author').value.trim();
+                const tag = document.getElementById('note-tag').value;
+                const content = document.getElementById('note-content').value.trim();
+
+                if (!author || !content) return;
+
+                const today = new Date();
+                const dateStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+                const newNote = { author, tag, content, date: dateStr };
+
+                try {
+                    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+                    saved.unshift(newNote);
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+                } catch (err) {
+                    console.warn('本地存储不可用', err);
+                }
+
+                renderNotes();
+                form.reset();
+                wrapper.classList.add('hidden');
+                showToast('暖心便签已贴上墙啦！（本地浏览器预览）');
+            });
+        }
+
+        // 5. 移动端导航菜单 & 返回顶部
+        function initNavigation() {
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            const navLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function toggleMenu() {
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                iconOpen.classList.toggle('hidden', !isHidden);
+                iconClose.classList.toggle('hidden', isHidden);
+            }
+
+            menuBtn.addEventListener('click', toggleMenu);
+            navLinks.forEach(link => link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) toggleMenu();
+            }));
+
+            document.getElementById('back-to-top').addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        // 6. 滚动淡入动画观察器
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            if (!('IntersectionObserver' in window)) {
+                reveals.forEach(el => el.classList.add('active'));
+                return;
+            }
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            reveals.forEach(el => observer.observe(el));
+        }
+
+        // 页面加载完成后初始化所有模块
+        document.addEventListener('DOMContentLoaded', () => {
+            initTimer();
+            renderGallery('all');
+            initGalleryFilters();
+            initLightboxEvents();
+            renderTimeline();
+            renderNotes();
+            initNotesFeature();
+            initNavigation();
+            initScrollReveal();
+        });
+    </script>
+</body>
+</html>
